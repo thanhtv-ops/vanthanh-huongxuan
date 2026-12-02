@@ -344,7 +344,7 @@ body.locked{overflow:hidden}
 .js .mosaic .ph.reveal.in{transform:none}
 
 /* đồng hồ đếm ngược nảy khi đổi số */
-.count strong{display:inline-block}
+.count strong{display:block;width:fit-content;margin:0 auto}
 .count strong.tk{animation:tk .45s var(--ease)}
 @keyframes tk{0%{transform:translateY(-8px) scale(1.12);opacity:.4}100%{transform:none;opacity:1}}
 
