@@ -26,6 +26,15 @@
     } catch (e) { done(addr); }
   });
 
+  /* ---------- Gọi xe: sao chép địa chỉ rồi mở ứng dụng ---------- */
+  [].slice.call(document.querySelectorAll("[data-ride]")).forEach(function (a) {
+    a.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(addr).then(function () { toast.textContent = "Đã sao chép địa chỉ, hãy dán vào ô điểm đến."; }, function () { toast.textContent = addr; });
+      } catch (e) { toast.textContent = addr; }
+    });
+  });
+
   /* ---------- Hiện dần khi cuộn ---------- */
   var reveals = [].slice.call(document.querySelectorAll(".reveal"));
   if ("IntersectionObserver" in window && !reduce) {
